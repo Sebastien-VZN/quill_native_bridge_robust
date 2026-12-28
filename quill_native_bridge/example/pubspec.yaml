@@ -5,12 +5,14 @@ publish_to: 'none'
 resolution: workspace
 
 environment:
-  sdk: ^3.12.0
-  flutter: ">=3.44.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
   quill_native_bridge:
     path: ../
   quill_native_bridge_platform_interface:
@@ -21,7 +23,7 @@ dev_dependencies:
     sdk: flutter
   flutter_test:
     sdk: flutter
-  very_good_analysis: ^11.0.0
+  very_good_analysis: ^11.1.0
   mockito: ^5.4.4
   build_runner: ^2.4.13
 

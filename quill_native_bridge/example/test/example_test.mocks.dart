@@ -45,39 +45,33 @@ class MockQuillNativeBridge extends _i1.Mock implements _i2.QuillNativeBridge {
       (super.noSuchMethod(Invocation.method(#getClipboardHtml, []), returnValue: _i3.Future<String?>.value()) as _i3.Future<String?>);
 
   @override
-  _i3.Future<void> copyHtmlToClipboard(String? html) =>
-      (super.noSuchMethod(
-            Invocation.method(#copyHtmlToClipboard, [html]),
-            returnValue: _i3.Future<void>.value(),
-            returnValueForMissingStub: _i3.Future<void>.value(),
-          )
-          as _i3.Future<void>);
+  _i3.Future<void> copyHtmlToClipboard(String? html) => (super.noSuchMethod(
+    Invocation.method(#copyHtmlToClipboard, [html]),
+    returnValue: _i3.Future<void>.value(),
+    returnValueForMissingStub: _i3.Future<void>.value(),
+  ) as _i3.Future<void>);
 
   @override
   _i3.Future<String?> getClipboardText() =>
       (super.noSuchMethod(Invocation.method(#getClipboardText, []), returnValue: _i3.Future<String?>.value()) as _i3.Future<String?>);
 
   @override
-  _i3.Future<void> copyTextToClipboard(String? text) =>
-      (super.noSuchMethod(
-            Invocation.method(#copyTextToClipboard, [text]),
-            returnValue: _i3.Future<void>.value(),
-            returnValueForMissingStub: _i3.Future<void>.value(),
-          )
-          as _i3.Future<void>);
+  _i3.Future<void> copyTextToClipboard(String? text) => (super.noSuchMethod(
+    Invocation.method(#copyTextToClipboard, [text]),
+    returnValue: _i3.Future<void>.value(),
+    returnValueForMissingStub: _i3.Future<void>.value(),
+  ) as _i3.Future<void>);
 
   @override
   _i3.Future<String?> getClipboardMarkdown() =>
       (super.noSuchMethod(Invocation.method(#getClipboardMarkdown, []), returnValue: _i3.Future<String?>.value()) as _i3.Future<String?>);
 
   @override
-  _i3.Future<void> copyMarkdownToClipboard(String? markdown) =>
-      (super.noSuchMethod(
-            Invocation.method(#copyMarkdownToClipboard, [markdown]),
-            returnValue: _i3.Future<void>.value(),
-            returnValueForMissingStub: _i3.Future<void>.value(),
-          )
-          as _i3.Future<void>);
+  _i3.Future<void> copyMarkdownToClipboard(String? markdown) => (super.noSuchMethod(
+    Invocation.method(#copyMarkdownToClipboard, [markdown]),
+    returnValue: _i3.Future<void>.value(),
+    returnValueForMissingStub: _i3.Future<void>.value(),
+  ) as _i3.Future<void>);
 
   @override
   bool isAppleSafari() => (super.noSuchMethod(Invocation.method(#isAppleSafari, []), returnValue: false) as bool);

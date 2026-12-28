@@ -21,7 +21,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   very_good_analysis: ^11.0.0
-  pigeon: ^29.0.2
+  pigeon: ^31.1.0
   mockito: ^5.4.4
   build_runner: ^2.4.13
 
