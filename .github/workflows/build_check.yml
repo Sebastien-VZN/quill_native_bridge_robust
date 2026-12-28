@@ -208,50 +208,6 @@ jobs:
           path: quill-native-bridge-web.zip
           retention-days: 1
 
-  macos-build:
-    name: "🍎 macOS (Build)"
-    needs: validate
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-      - name: "Build macOS (Release)"
-        working-directory: quill_native_bridge/example
-        run: flutter build macos --release
-      - name: "Archive macOS Build"
-        working-directory: quill_native_bridge/example/build/macos/Build/Products/Release
-        run: zip -r $GITHUB_WORKSPACE/quill-native-bridge-macos.zip *.app
-      - name: "Upload macOS"
-        uses: actions/upload-artifact@v7
-        with:
-          name: macos-build
-          path: quill-native-bridge-macos.zip
-          retention-days: 1
-
-  ios-build:
-    name: "📱 iOS (Build)"
-    needs: validate
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-      - name: "Build iOS (Release, No Codesign)"
-        working-directory: quill_native_bridge/example
-        run: flutter build ios --release --no-codesign
-      - name: "Archive iOS Build"
-        working-directory: quill_native_bridge/example/build/ios/iphoneos
-        run: zip -r $GITHUB_WORKSPACE/quill-native-bridge-ios.zip Runner.app
-      - name: "Upload iOS"
-        uses: actions/upload-artifact@v7
-        with:
-          name: ios-build
-          path: quill-native-bridge-ios.zip
-          retention-days: 1
-
   # ┌─────────────────────────────────────────────────────────┐
   # │  ÉTAPE 3 — Release (APRÈS tous les builds + lints)      │
   # │  Extract version → check tag → download artifacts →     │
@@ -259,7 +215,7 @@ jobs:
   # └─────────────────────────────────────────────────────────┘
   release:
     name: "🚀 Création de la Release GitHub"
-    needs: [android-build, linux-build, windows-build, web-build, macos-build, ios-build, ktlint, swift-format]
+    needs: [android-build, linux-build, windows-build, web-build, ktlint, swift-format]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -293,8 +249,6 @@ jobs:
           cp release-artifacts/linux-build/quill-native-bridge-linux.tar.gz deploy/
           cp release-artifacts/windows-build/quill-native-bridge-windows.zip deploy/
           cp release-artifacts/web-build/quill-native-bridge-web.zip deploy/
-          cp release-artifacts/macos-build/quill-native-bridge-macos.zip deploy/
-          cp release-artifacts/ios-build/quill-native-bridge-ios.zip deploy/
 
       - name: "Créer la Release GitHub"
         uses: softprops/action-gh-release@v3

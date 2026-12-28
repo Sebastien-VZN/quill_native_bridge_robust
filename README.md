@@ -6,6 +6,9 @@ This plugin provides a federated Flutter plugin for **text-only clipboard operat
 
 > **⚠️ Breaking change**: All media/image clipboard features from the original plugin have been removed. See the [quill_native_bridge README](./quill_native_bridge/README.md) for details.
 
+> [!NOTE]
+> macOS and iOS are no longer built or tested in CI. Their code is still included, without any guarantee.
+
 ## Why this fork?
 
 The original `quill_native_bridge` included image and gallery clipboard features that were fundamentally unreliable, poorly tested, and introduced security risks. This fork removes all media functionality to focus on what works: **robust text, HTML, and Markdown clipboard operations**.

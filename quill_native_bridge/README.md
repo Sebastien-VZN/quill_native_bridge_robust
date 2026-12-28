@@ -8,6 +8,9 @@ This plugin provides a federated interface for **text-only clipboard operations*
 
 For the plugin architecture, refer to the [README of the repo](../README.md).
 
+> [!NOTE]
+> macOS and iOS are no longer built or tested in CI. Their code is still included, without any guarantee.
+
 ## ⚠️ Breaking Change: Media Removed
 
 The original plugin included `copyImageToClipboard`, `getClipboardImage`, `getClipboardGif`, `getClipboardFiles`, `openGalleryApp`, `saveImageToGallery`, and `saveImage`. **All of these have been removed.**
