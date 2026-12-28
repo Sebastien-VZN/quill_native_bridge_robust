@@ -54,7 +54,7 @@ jobs:
 
   swift-format:
     name: "🎨 Swift Format (iOS + macOS)"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # setup-swift v2 does not support 26.04 yet
     timeout-minutes: 10
     env:
       SWIFT_FORMAT_VERSION: 603.0.0
